@@ -1,0 +1,108 @@
+🚀 Step-by-Step: Install Jenkins on EC2 (Ubuntu)
+✅ Step 1: Launch EC2 Instance
+
+Go to AWS → EC2 → Launch Instance
+
+Choose Ubuntu (22.04 LTS recommended)
+
+Instance type: t2.micro (free tier)
+
+Allow Ports 22 (SSH) and 8080 (Jenkins)
+
+Launch and connect using MobaXterm / SSH:
+
+ssh -i your-key.pem ubuntu@your-public-ip
+
+✅ Step 2: Install Java (Required for Jenkins)
+
+Jenkins requires Java.
+
+sudo apt update
+sudo apt install openjdk-17-jdk -y
+
+
+Check Java:
+
+java -version
+
+✅ Step 3: Download & Install Jenkins (LTS)
+
+Instead of manually copying random commands from the website, use these official commands for Ubuntu:
+
+curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
+  /usr/share/keyrings/jenkins-keyring.asc > /dev/null
+
+echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
+  https://pkg.jenkins.io/debian-stable binary/ | sudo tee \
+  /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+
+Now install Jenkins:
+
+sudo apt update
+sudo apt install jenkins -y
+
+✅ Step 4: Check Jenkins Status
+sudo systemctl status jenkins
+
+
+If not running:
+
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+
+✅ Step 5: Get Jenkins Initial Admin Password
+sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+
+Copy the password.
+
+✅ Step 6: Access Jenkins in Browser
+
+Open your browser:
+
+http://<EC2-Public-IP>:8080
+
+
+Make sure port 8080 is open in Security Group.
+
+✅ Step 7: Unlock Jenkins
+
+Paste the password you copied.
+
+Click Continue
+
+✅ Step 8: Setup Jenkins
+
+Click Install Suggested Plugins
+
+Create:
+
+Username
+
+Password
+
+Email
+
+Click Save and Continue
+
+Click Start Using Jenkins
+
+
+
+
+step 1. lounch one ec2 instance.
+
+step 2. web: click on the download Jenkins in ubuntu (Long Term Support release).
+
+step 3. copy the Long Term Support release and past in the the Mobaxterm .
+
+step 4. systemctl ststus Jenkins
+
+step 5. sudo cat path from Jenkins
+
+step 6. paste the addres in the Jenkins and continu
+
+step 7. unlock Jenkins
+
+step 8. provide user details
